@@ -1,0 +1,36 @@
+name: wordflow
+description: 词逢 个人离线词库与间隔复习
+publish_to: none
+version: 1.0.2+3
+environment:
+  sdk: ">=3.14.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: 1.14.0
+  cupertino_icons: 1.0.8
+  flutter_riverpod: 3.5.0
+  go_router: 18.2.1
+  sqlite3: 3.9.3
+  dio: 5.11.1
+  uuid: 4.7.0
+  crypto: 3.0.8
+  archive: 4.7.1
+  xml: 7.2.0
+  timezone: 0.11.2
+  fsrs: 2.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/cifeng.png
+hooks:
+  user_defines:
+    sqlite3:
+      source: source
+      path: vendor/sqlite3.c
+

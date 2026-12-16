@@ -1,0 +1,27 @@
+server:
+  address: ${WF_BIND:127.0.0.1}
+  port: ${WF_PORT:8787}
+  error:
+    include-message: never
+  tomcat:
+    max-swallow-size: 2MB
+  shutdown: graceful
+spring:
+  application:
+    name: wordflow-sync
+  datasource:
+    url: ${WF_DB_URL:jdbc:mysql://127.0.0.1:3306/wordflow?connectionTimeZone=UTC&characterEncoding=utf8}
+    username: ${WF_DB_USER:wordflow}
+    password: ${WF_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 8
+      connection-timeout: 8000
+  flyway:
+    enabled: true
+    clean-disabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+wordflow:
+  registration: ${WF_REGISTRATION:true}
+  token-days: ${WF_TOKEN_DAYS:60}

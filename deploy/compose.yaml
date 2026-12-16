@@ -1,0 +1,57 @@
+name: wordflow
+services:
+  db:
+    image: mysql:8.4.13@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: wordflow
+      MYSQL_USER: wf_app
+      MYSQL_PASSWORD: ${WF_DB_PASSWORD:?Set WF_DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${WF_ROOT_PASSWORD:?Set WF_ROOT_PASSWORD in .env}
+      MYSQL_ROOT_HOST: localhost
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci", "--mysqlx=OFF"]
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql --no-defaults -h 127.0.0.1 -u wf_app -D wordflow --ssl-mode=REQUIRED -e "SELECT 1" >/dev/null']
+      timeout: 5s
+      interval: 5s
+      retries: 24
+      start_period: 40s
+    networks: [private]
+  server:
+    image: eclipse-temurin:21-jre-noble@sha256:d8c4be3c3bfbb003cf84ce7ad32dd73533cee8f21bd8a0a1f9a38eaddcdfd443
+    restart: unless-stopped
+    user: "10001:10001"
+    entrypoint: ["java", "-Xms64m", "-Xmx384m", "-jar", "/app/wordflow.jar"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WF_BIND: "0.0.0.0"
+      WF_PORT: "8787"
+      WF_DB_URL: "jdbc:mysql://db:3306/wordflow?connectionTimeZone=UTC&characterEncoding=utf8&sslMode=REQUIRED"
+      WF_DB_USER: wf_app
+      WF_DB_PASSWORD: ${WF_DB_PASSWORD:?Set WF_DB_PASSWORD in .env}
+      WF_REGISTRATION: ${WF_REGISTRATION:-false}
+      WF_TOKEN_DAYS: ${WF_TOKEN_DAYS:-60}
+    ports:
+      - "127.0.0.1:${WF_HOST_PORT:-8787}:8787"
+    read_only: true
+    tmpfs: ["/tmp:rw,nosuid,size=96m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - type: bind
+        source: ${WF_JAR:-../server/target/wordflow-server-1.0.0.jar}
+        target: /app/wordflow.jar
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [private, frontend]
+volumes:
+  mysql-data:
+networks:
+  private:
+    internal: true
+  frontend: {}
