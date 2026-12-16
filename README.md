@@ -1,39 +1,56 @@
-# 词逢 CiFeng
+<p align="center"><img src="client/assets/cifeng.png" width="88" alt="词逢标志"></p>
+<h1 align="center">词逢 CiFeng</h1>
+<p align="center"><strong>不必一次记住，只需不断重逢。</strong></p>
+<p align="center">在电脑上整理考研词表，在手机上接着复习。单台设备离线学习无需注册。</p>
+<p align="center"><strong><a href="https://github.com/945kuku/CiFeng/releases">下载安装包</a></strong>　·　<a href="docs/START.md">安装与连接</a>　·　<a href="samples/README.md">词表模板</a>　·　<a href="docs/USER.md">学习指南</a></p>
 
-**不必一次记住，只需不断重逢。**
+## 从 5 个单词开始
 
-[个人非商业使用许可](LICENSE.md) · 个人可以免费背词、学习源码、修改自用和自建个人同步服务。禁止商用。欢迎分享项目链接，其他分发权限请查看许可。
+1. **导入**　首次打开是空词库。下载 [5 词演示文件](https://raw.githubusercontent.com/945kuku/CiFeng/main/samples/WordFlow-example.json)，在「词库」选择导入，预览后确认。自己的词表也可以用 Excel、CSV、TXT 或 JSON。
+2. **回忆**　圈选要学的词。看到 *recall* 时，先试着说出意思，再揭晓释义、搭配和例句。
+3. **复习**　按这一次的回忆情况打分。词逢会安排下次复习，你也可以给容易混淆的词加标签、收藏或写笔记。
 
-Android 和 Windows 客户端自 1.0.2 起由 WordFlow 更名为词逢。保留原应用标识和本地词库路径，继续兼容 WordFlow 1.0.0 同步服务。支持[导入离线语音包](docs/VOICE.md)。个人词表与音频独立保管，不随程序分发。
+<p align="center">
+  <img src="docs/screens/final-home.png" width="22%" alt="Android 今日学习进度">
+  <img src="docs/screens/desktop-library.png" width="74%" alt="Windows 词库中的释义和例句">
+</p>
+<p align="center"><sub>Android 今日学习 · Windows 词库（旧版 WordFlow 界面）</sub></p>
 
-给考研英语学习者的 Android 与 Windows 离线词库。自己圈选单词，先回忆再揭晓，评价后自动前进。需要跨设备时，可让家里的 Windows 电脑提供 HTTPS 同步。首次启动为空库，学习与手动阅读均无需 AI 密钥。
+## 选择安装包
 
-**[安装与手机连接](docs/START.md) · [日常学习](docs/USER.md) · [导入模板](samples/README.md) · [备份与恢复](docs/BACKUP.md)**
+前往 **[Releases 发行页](https://github.com/945kuku/CiFeng/releases)**，在对应版本的 **Assets** 中选择一个客户端。页面只有源码时，安装包尚未发布。
 
-![旧版 Windows 首页，隔离演示数据](docs/screens/desktop-home.png)
+| 设备 | 选择 | 怎么用 |
+| --- | --- | --- |
+| Android 7.0 及以上 | Android · APK | 在手机上打开安装包 |
+| Windows 10 / 11 x64 | Windows · MSI | 安装到当前用户，从开始菜单打开 |
+| Windows 免安装 | Windows · ZIP | 完整解压，保留相邻文件，运行 `词逢.exe` |
 
-## 从哪里开始
+Windows 安装包未做商业代码签名。请从本项目下载，并将 `Get-FileHash` 的结果与同一版本的 `SHA256SUMS.txt` 对照。升级或卸载前请先[备份学习记录](docs/BACKUP.md)。
 
-发布目录为项目根目录下的 `dist/`。单独下载源码包时不含编译产物，见[构建方式](docs/BUILD.md)。先与 dist/SHA256SUMS.txt 核对所用文件。
+## 在手机和电脑之间续学
 
-| 用途 | dist 中的文件 |
-|---|---|
-| 安装到 Windows 当前用户 | 词逢-1.0.2-win-x64.msi |
-| 免安装 | 词逢-1.0.2-win-x64.zip，整包解压后运行 词逢.exe |
-| Android 7.0 及以上 | 词逢-1.0.2-android.apk |
-| Windows 本地与局域网服务 | WordFlow-1.0.0-server.zip，内含 server/target/wordflow-server-1.0.0.jar |
-| 继续开发 | WordFlow-1.0.2-source.zip |
+**只在一台设备学**　访客模式可离线使用，无需数据库、服务器或 AI 密钥。可另行[导入离线语音包](docs/VOICE.md)。个人词表和音频不随安装包分发。
 
-仅离线使用时打开客户端导入自己的词表即可。同步服务需 JDK 21 或 25 与 MySQL 8.4。首次接力请在可信家庭网络使用服务包中的 deploy/windows/start-lan.cmd，核对公开证书指纹，两端使用同一地址和账号。离开电脑前确认待传数量为零。
+**两台设备接着学**　在 Windows 电脑上运行可选的 WordFlow 1.0.0 同步服务，需要 JDK 21 或 25 和 MySQL 8.4。按[连接指南](docs/START.md)核对证书，两端登录同一账号后，在一端导入词表。离开电脑前确认待传数量为零。
 
-## 验证范围
+客户端自 1.0.2 起由 WordFlow 更名为词逢，保留应用标识、本地数据目录和同步协议。
 
-Windows x64 与 Android API 36 模拟器完成双向接力和停服恢复。正式 APK 在模拟器覆盖安装后保留进度。Windows 正式程序已验证加载和退出，MSI 已逐文件解包核对，无商业代码签名。实体手机、真实家庭 Wi-Fi、交互式安装卸载、不同语音包、容器及云部署仍待验证。详见[测试报告](tests/README.md)。
+## 开发与验证
 
-## 工程导航
+[Flutter 客户端](client/) · [Spring Boot 服务端](server/) · [部署脚本](deploy/) · [构建说明](docs/BUILD.md) · [版本记录](CHANGELOG.md)
 
-- client 为 Flutter 客户端，server 为 Spring Boot 同步服务，deploy 为本地脚本与容器配置，scripts 为构建和联调工具。
-- [技术选型](docs/DESIGN.md) · [数据库](docs/DATABASE.md) · [API](docs/API.md) · [同步规则](docs/SYNC.md) · [调度](docs/SCHEDULE.md) · [可选云部署](docs/CLOUD.md)
-- [隐私说明](docs/PRIVACY.md) · [变更](CHANGELOG.md)
+Windows x64 与 Android API 36 模拟器已完成双向同步和断线恢复测试，模拟器覆盖安装保留了进度。Windows 程序已验证启动和退出，MSI 已解包核对。实体手机、真实家庭 Wi-Fi、交互式安装卸载、不同语音包、容器及云部署仍待验证。详见[测试报告](tests/README.md)。
 
-签名材料保存在项目本地 .local/signing，未随源码分发。保留原签名及受当前 Windows 用户保护的密码，换机前另做安全备份，以免后续 APK 无法覆盖升级。
+<details>
+<summary>技术文档与签名备份</summary>
+
+[技术选型](docs/DESIGN.md) · [数据库](docs/DATABASE.md) · [接口](docs/API.md) · [同步规则](docs/SYNC.md) · [复习调度](docs/SCHEDULE.md) · [云部署](docs/CLOUD.md)
+
+自行构建时，请单独备份本机 `.local/signing` 下的签名材料及密码。换机前确认备份可用，后续 Android 覆盖升级需要沿用原签名。签名材料不随源码分发。
+
+</details>
+
+## 使用许可
+
+个人可免费学习、自用、修改自用及自建个人同步服务。禁止商用，未经授权请勿重新分发。欢迎分享[项目主页](https://github.com/945kuku/CiFeng)。详见[个人非商业使用许可](LICENSE.md)和[隐私说明](docs/PRIVACY.md)。
