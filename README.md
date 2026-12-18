@@ -2,7 +2,11 @@
 <h1 align="center">词逢 CiFeng</h1>
 <p align="center"><strong>不必一次记住，只需不断重逢。</strong></p>
 <p align="center">在电脑上整理考研词表，在手机上接着复习。单台设备离线学习无需注册。</p>
-<p align="center"><strong><a href="https://github.com/945kuku/CiFeng/releases">下载安装包</a></strong>　·　<a href="docs/START.md">安装与连接</a>　·　<a href="samples/README.md">词表模板</a>　·　<a href="docs/USER.md">学习指南</a></p>
+<p align="center"><strong><a href="https://github.com/945kuku/CiFeng/releases">全部版本</a></strong>　·　<a href="docs/START.md">安装与连接</a>　·　<a href="samples/README.md">词表模板</a>　·　<a href="docs/USER.md">学习指南</a></p>
+
+<p align="center">
+  <strong>v1.0.2</strong>　<a href="https://github.com/945kuku/CiFeng/releases/download/v1.0.2/CiFeng-1.0.2-android.apk">↓ Android APK</a>　·　<a href="https://github.com/945kuku/CiFeng/releases/download/v1.0.2/CiFeng-1.0.2-win-x64.msi">↓ Windows 安装版</a>　·　<a href="https://github.com/945kuku/CiFeng/releases/download/v1.0.2/CiFeng-1.0.2-win-x64.zip">↓ Windows 免安装版</a>
+</p>
 
 ## 从 5 个单词开始
 
@@ -18,7 +22,7 @@
 
 ## 选择安装包
 
-前往 **[Releases 发行页](https://github.com/945kuku/CiFeng/releases)**，在对应版本的 **Assets** 中选择一个客户端。页面只有源码时，安装包尚未发布。
+前往 **[Releases 发行页](https://github.com/945kuku/CiFeng/releases)**，在对应版本的 **Assets** 中选择一个客户端。顶部直链对应 v1.0.2。
 
 | 设备 | 选择 | 怎么用 |
 | --- | --- | --- |
